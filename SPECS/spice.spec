@@ -1,6 +1,6 @@
 Name:           spice
 Version:        0.14.3
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Implements the SPICE protocol
 Group:          User Interface/Desktops
 License:        LGPLv2+
@@ -17,6 +17,22 @@ Patch5:         0005-websocket-Fix-possible-integer-overflow.patch
 Patch6:         0006-test-websocket-check-setsockopt-return-value.patch
 Patch7:         0007-OpenSSL-1.0.2-disable-client-side-renegotiation.patch
 Patch8:         0008-OpenSSL-1.1-disable-client-side-renegotiation.patch
+
+# CVE-2026-105958
+# https://gitlab.freedesktop.org/spice/spice/-/commit/92287780fb17ea14f28c740fcdba0ded70822fa7
+# https://gitlab.freedesktop.org/spice/spice/-/commit/7655a7e32b2e5bb3b96d8a8b3fbce398b6a0392b
+# https://gitlab.freedesktop.org/spice/spice/-/commit/99876f49982674fd0c7c67099fcc04364d93638b
+# https://gitlab.freedesktop.org/spice/spice/-/commit/b36238b050dc3cc6574746c17ff3a4d192516c81
+# https://gitlab.freedesktop.org/spice/spice/-/commit/4971adb9addba9e00bf485fb09735d09e54584cf
+# https://gitlab.freedesktop.org/spice/spice/-/commit/a45256b853cc1304dcacbea900542a8061d60540
+# https://gitlab.freedesktop.org/spice/spice/-/commit/22e00e0fcca06fafa18465ba69c7c418eccabf19
+# https://gitlab.freedesktop.org/spice/spice/-/commit/d0774f453b9259234df120438a334f1416717a82
+# https://gitlab.freedesktop.org/spice/spice/-/commit/1c55e33b51412b88695d9443743fe621f44d44e2
+Patch9:         spice-0.14.3-CVE-2026-105958.patch
+
+# CVE-2026-105959
+# https://gitlab.freedesktop.org/spice/spice/-/merge_requests/253
+Patch10:        spice-0.14.3-CVE-2026-105959.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=613529
 %if 0%{?rhel} && 0%{?rhel} <= 7
@@ -114,6 +130,15 @@ mkdir -p %{buildroot}%{_libexecdir}
 
 
 %changelog
+* Fri Oct 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.14.3-6
+- CVE-2026-105959 spice: Heap buffer overflow via GLZ dictionary
+  max_encoders integer truncation
+  Resolves: RHEL-285378
+
+* Fri Oct 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.14.3-5
+- CVE-2026-105958 spice: Heap OOB read/write via unchecked migration data offsets
+  Resolves: RHEL-285374
+
 * Tue Jan 19 2021 Julien Ropé <jrope@redhat.com> - 0.14.3-4
 - Disable client-side renegotiation to prevent potential DoS
   Resolves: rhbz#1904459
